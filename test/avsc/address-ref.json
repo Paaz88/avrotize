@@ -8,15 +8,15 @@
             "description": "The type of the record"
         },
         "postOfficeBox": {
-            "type": "string",
+            "type": ["null", "string"],
             "description": "The post office box number"
         },
         "extendedAddress": {
-            "type": "string",
+            "type": ["null", "string"],
             "description": "The extended address"
         },
         "streetAddress": {
-            "type": "string",
+            "type": ["null", "string"],
             "description": "The street address"
         },
         "locality": {
@@ -28,7 +28,7 @@
             "description": "The region"
         },
         "postalCode": {
-            "type": "string",
+            "type": ["null", "string"],
             "description": "The postal code"
         },
         "countryName": {

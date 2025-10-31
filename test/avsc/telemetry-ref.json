@@ -4,7 +4,7 @@
     "description": "Represents a telemetry record for a race car.",
     "properties": {
         "id": {
-            "type": "string",
+            "type": ["null", "string"],
             "description": "The unique identifier of the telemetry record."
         },
         "version": {
@@ -17,11 +17,11 @@
             "description": "The channel of the telemetry record."
         },
         "carId": {
-            "type": "string",
+            "type": ["null", "string"],
             "description": "The identifier of the race car."
         },
         "intervalId": {
-            "type": "string",
+            "type": ["null", "string"],
             "description": "The interval identifier of the telemetry record."
         },
         "sampleCount": {
@@ -35,7 +35,7 @@
             "description": "The frequency of the telemetry record."
         },
         "created": {
-            "type": "integer",
+            "type": ["null", "integer"],
             "format": "int64",
             "description": "The creation timestamp of the telemetry record."
         },
@@ -52,7 +52,7 @@
             "description": "The telemetry data."
         },
         "lapId": {
-            "type": "string",
+            "type": ["null", "string"],
             "description": "The identifier of the lap."
         }
     },

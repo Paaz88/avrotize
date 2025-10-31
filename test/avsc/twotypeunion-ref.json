@@ -40,7 +40,7 @@
                     "format": "int64"
                 },
                 "fieldB": {
-                    "type": "string"
+                    "type": ["null", "string"]
                 }
             },
             "required": [
@@ -66,11 +66,11 @@
                     "type": "boolean"
                 },
                 "field4": {
-                    "type": "number",
+                    "type": ["null", "number"],
                     "format": "double"
                 },
                 "field5": {
-                    "type": "integer",
+                    "type": ["null", "integer"],
                     "format": "int64"
                 },
                 "fieldA": {

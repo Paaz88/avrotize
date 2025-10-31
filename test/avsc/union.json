@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "title": "ExampleRecord",
+  "properties": {
+    "exampleField": {
+      "type": [
+        "null",
+        "string"
+      ]
+    }
+  },
+  "required": []
+}

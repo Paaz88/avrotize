@@ -148,35 +148,43 @@ class AvroToJsonSchemaConverter:
         """
         Handle Avro type unions, returning a JSON schema that validates against any of the types.
         """
+        is_nullable = 'null' in types
         non_null_types = [t for t in types if t != 'null']
+
         if len(non_null_types) == 1:
-            # Single non-null type
-            return self.parse_avro_schema(non_null_types[0])
+            json_schema = self.parse_avro_schema(non_null_types[0])
+            if is_nullable:
+                if isinstance(json_schema, dict) and 'type' in json_schema and isinstance(json_schema['type'], str):
+                    json_schema['type'] = ['null', json_schema['type']]
+                elif isinstance(json_schema, dict) and '$ref' in json_schema:
+                    return {'oneOf': [{'type': 'null'}, json_schema]}
+            return json_schema
         else:
-            # Multiple non-null types
-            union_types = [self.convert_reference(t) if isinstance(t,str) and t in self.defined_types else self.avro_primitive_to_json_type(t)
-                            if isinstance(t, str) else self.parse_avro_schema(t)
-                                for t in non_null_types]
-            return {
-                'oneOf': union_types
-            }
+            union_types = [self.parse_avro_schema(t) for t in non_null_types]
+            if is_nullable:
+                union_types.insert(0, {'type': 'null'})
+            return {'oneOf': union_types}
 
     def parse_avro_schema(self, avro_schema: Dict[str, Any] | List[Dict[str, Any]| str] | str, is_root = False) -> Dict[str, Any] | List[Dict[str, Any]| str] | str:
         """
         Parse an Avro schema structure and return the corresponding JSON schema.
         """
         if isinstance(avro_schema, list):
-            # Type union
-            union = self.handle_type_union(avro_schema)
-            if is_root:
-                # all the definitions go into 'definitions'
+            # This can be a type union or a list of schemas at the root
+            is_schema_list = all(isinstance(s, dict) and 'name' in s and 'type' in s for s in avro_schema)
+            if is_root and is_schema_list:
+                for schema in avro_schema:
+                    self.parse_avro_schema(schema) # This will populate self.defined_types
                 return {
                     "$schema": "http://json-schema.org/draft-07/schema#"
                 }
-            if is_generic_json_type(union):
-                return { "type": "object" }
             else:
-                return union
+                # Type union
+                union = self.handle_type_union(avro_schema)
+                if is_generic_json_type(union):
+                    return { "type": "object" }
+                else:
+                    return union
         elif isinstance(avro_schema, dict):
             if 'namespace' in avro_schema:
                 namespace = avro_schema['namespace']
@@ -251,8 +259,7 @@ class AvroToJsonSchemaConverter:
         if properties:
             json_schema['properties'] = properties
         
-        if required:
-            json_schema['required'] = required
+        json_schema['required'] = required
             
         if not is_root:
             return {"$ref": self.get_definition_ref(self.get_qualified_name(avro_schema))}
@@ -299,6 +306,8 @@ class AvroToJsonSchemaConverter:
         """
         Convert the root Avro schema to a JSON schema.
         """
+        if isinstance(avro_schema, str):
+            avro_schema = json.loads(avro_schema)
         json_schema: Dict[str, Any] | List[Dict[str, Any]| str] | str = self.parse_avro_schema(avro_schema, is_root = True)
         
         if self.defined_types and isinstance(json_schema, dict):

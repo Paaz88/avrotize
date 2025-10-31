@@ -43,7 +43,7 @@
                     "format": "int64"
                 },
                 "fieldB": {
-                    "type": "string"
+                    "type": ["null", "string"]
                 }
             },
             "required": [

@@ -1,0 +1,431 @@
+{
+  "type": "object",
+  "title": "FeedItem",
+  "properties": {
+    "author": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/definitions/FeedItemAuthor"
+        }
+      ]
+    },
+    "publisher": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/definitions/FeedItemPublisher"
+        }
+      ]
+    },
+    "summary": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/definitions/FeedItemSummary"
+        }
+      ]
+    },
+    "title": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/definitions/FeedItemTitle"
+        }
+      ]
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/definitions/FeedItemSource"
+        }
+      ]
+    },
+    "content": {
+      "type": [
+        "null",
+        "array"
+      ],
+      "items": {
+        "$ref": "#/definitions/FeedItemContent"
+      }
+    },
+    "enclosures": {
+      "type": [
+        "null",
+        "array"
+      ],
+      "items": {
+        "$ref": "#/definitions/FeedItemEnclosure"
+      }
+    },
+    "published": {
+      "type": [
+        "null",
+        "integer"
+      ],
+      "format": "int64"
+    },
+    "updated": {
+      "type": [
+        "null",
+        "integer"
+      ],
+      "format": "int64"
+    },
+    "created": {
+      "type": [
+        "null",
+        "integer"
+      ],
+      "format": "int64"
+    },
+    "expired": {
+      "type": [
+        "null",
+        "integer"
+      ],
+      "format": "int64"
+    },
+    "id": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "license": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "comments": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "contributors": {
+      "type": [
+        "null",
+        "array"
+      ],
+      "items": {
+        "$ref": "#/definitions/FeedItemAuthor"
+      }
+    },
+    "links": {
+      "type": [
+        "null",
+        "array"
+      ],
+      "items": {
+        "$ref": "#/definitions/Link"
+      }
+    }
+  },
+  "required": [],
+  "definitions": {
+    "FeedItemAuthor": {
+      "type": "object",
+      "title": "FeedItemAuthor",
+      "properties": {
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "href": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "email": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": []
+    },
+    "FeedItemPublisher": {
+      "type": "object",
+      "title": "FeedItemPublisher",
+      "properties": {
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "href": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "email": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": []
+    },
+    "FeedItemSummary": {
+      "type": "object",
+      "title": "FeedItemSummary",
+      "properties": {
+        "value": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "type": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "language": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "base": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": []
+    },
+    "FeedItemTitle": {
+      "type": "object",
+      "title": "FeedItemTitle",
+      "properties": {
+        "value": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "type": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "language": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "base": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": []
+    },
+    "FeedItemSource": {
+      "type": "object",
+      "title": "FeedItemSource",
+      "properties": {
+        "author": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "author_detail": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/FeedItemAuthor"
+            }
+          ]
+        },
+        "contributors": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/definitions/FeedItemAuthor"
+          }
+        },
+        "icon": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "id": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "link": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "links": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/definitions/Link"
+          }
+        },
+        "logo": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "rights": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "subtitle": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "title": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "updated": {
+          "type": [
+            "null",
+            "integer"
+          ],
+          "format": "int64"
+        }
+      },
+      "required": []
+    },
+    "Link": {
+      "type": "object",
+      "title": "Link",
+      "properties": {
+        "rel": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "href": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "type": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "title": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": []
+    },
+    "FeedItemContent": {
+      "type": "object",
+      "title": "FeedItemContent",
+      "properties": {
+        "value": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "type": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "language": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "base": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": []
+    },
+    "FeedItemEnclosure": {
+      "type": "object",
+      "title": "FeedItemEnclosure",
+      "properties": {
+        "href": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "length": {
+          "type": [
+            "null",
+            "integer"
+          ],
+          "format": "int64"
+        },
+        "type": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": []
+    }
+  }
+}

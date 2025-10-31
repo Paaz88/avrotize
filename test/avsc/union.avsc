@@ -1,0 +1,10 @@
+{
+"type": "record",
+"name": "ExampleRecord",
+"fields": [
+{
+"name": "exampleField",
+"type": ["null", "string"]
+}
+]
+}
